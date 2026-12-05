@@ -18,6 +18,7 @@
   .chip a { text-decoration: none; }
   section { margin-top: 48px; }
   h2 { font-size: 24px; border-bottom: 4px solid #FFD60A; padding-bottom: 6px; margin-bottom: 20px; }
+  h3 { font-size: 19px; }
   .fit { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .fit div { background: #F6F8FB; border-left: 4px solid #FFD60A; padding: 14px 16px; }
   .fit h3 { font-size: 16px; margin-bottom: 4px; }
@@ -29,21 +30,48 @@
   .project ul { font-size: 15px; padding-left: 20px; margin-bottom: 8px; }
   .project a { color: #1B2A4A; font-weight: 600; }
   .imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-  .imgs img, .single-img img { width: 100%; height: auto; border: 1px solid #D8DEE8; border-radius: 8px; display: block; }
+  .imgs img, .single-img img, .logo-wide img { width: 100%; height: auto; border: 1px solid #D8DEE8; border-radius: 8px; display: block; }
   .single-img { max-width: 420px; margin-top: 12px; }
   .single-img.wide { max-width: 560px; }
+  .logo-wide { margin-top: 12px; }
   figcaption { font-size: 13px; color: #5A6B8A; margin-top: 6px; }
+  .note { font-size: 14px; color: #5A6B8A; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .stat { background: #F6F8FB; border-top: 4px solid #FFD60A; border-radius: 8px; padding: 16px 12px; text-align: center; }
+  .stat b { display: block; font-size: 26px; line-height: 1.1; }
+  .stat span { font-size: 13px; color: #5A6B8A; }
+  .case { border: 1px solid #D8DEE8; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+  .case h3 { font-size: 19px; }
+  .case .role { font-size: 14px; font-weight: 700; color: #5A6B8A; text-transform: uppercase; letter-spacing: 0.4px; margin: 2px 0 8px; }
+  .case p { font-size: 15px; margin-bottom: 8px; }
+  .case a { color: #1B2A4A; font-weight: 600; }
+  .case dl { font-size: 15px; }
+  .case dt { font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; color: #5A6B8A; margin-top: 12px; }
+  .case dd { margin-left: 0; }
+  .case dd ul { padding-left: 20px; }
+  .sys { margin-bottom: 20px; }
+  .sys h3 { font-size: 17px; margin-bottom: 4px; }
+  .sys p, .sys li { font-size: 15px; }
+  .sys ul { padding-left: 20px; }
+  .map { list-style: none; font-size: 15px; }
+  .map li { padding: 8px 0; border-bottom: 1px solid #E6EAF0; }
+  .map li:last-child { border-bottom: none; }
   .creds { list-style: none; font-size: 16px; }
   .creds li { padding: 8px 0; border-bottom: 1px solid #E6EAF0; }
   .creds li:last-child { border-bottom: none; }
   .creds strong { display: block; font-size: 16px; }
   .creds span { font-size: 14px; color: #5A6B8A; }
+  .verify { background: #FFF8D6; border: 1px dashed #D9A800; border-radius: 12px; padding: 20px; }
+  .verify h2 { border-bottom-color: #D9A800; }
+  .verify ol { font-size: 15px; padding-left: 20px; }
+  .verify li { margin-bottom: 6px; }
   footer { margin-top: 56px; border-top: 4px solid #FFD60A; padding-top: 20px; font-size: 15px; }
   footer a { color: #1B2A4A; font-weight: 600; }
   @media (max-width: 640px) {
     h1 { font-size: 34px; }
     .fit { grid-template-columns: 1fr; }
     .imgs { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
@@ -69,7 +97,7 @@
     <div class="fit">
       <div>
         <h3>Social media management</h3>
-        <p>I manage @lamptonpta (nearly 700 posts) and @iambemc end to end &mdash; scheduling, publishing, and analytics in Meta Business Suite, with content calendars that hold across platforms.</p>
+        <p>I manage @lamptonpta (683 posts, 141,616 views in 90 days) and @iambemc end to end &mdash; scheduling, publishing, and analytics in Meta Business Suite, with content calendars that hold across platforms.</p>
       </div>
       <div>
         <h3>Bilingual community content</h3>
@@ -85,7 +113,7 @@
       </div>
       <div>
         <h3>Community &amp; local government</h3>
-        <p>PTA VP of Communications (2nd term) and two completed terms on Lampton&rsquo;s School Site Council, plus outreach to Norwalk small businesses. I know how school and community communications actually work.</p>
+        <p>PTA VP of Communications (2nd term) and two completed terms on Lampton&rsquo;s School Site Council, plus outreach to Norwalk small businesses and coordination with city and community partners. I know how school and community communications actually work.</p>
       </div>
       <div>
         <h3>Systems, not one-offs</h3>
@@ -99,11 +127,13 @@
 
     <div class="project">
       <h3>Lampton Elementary PTA &mdash; Communications Lead</h3>
-      <p class="role">VP of Communications, 2nd term &middot; School Site Council, 2 terms</p>
-      <p>I run the PTA&rsquo;s social media and event communications for Lampton Elementary in Norwalk &mdash; @lamptonpta, nearly 700 posts &mdash; plus bilingual flyers, RSVP forms, and same-day announcements that go home with students.</p>
+      <p class="role">VP of Communications, 2nd term &middot; School Site Council, 2 terms &middot; Norwalk, CA</p>
+      <p>I run the PTA&rsquo;s communications as a professional role &mdash; social media, bilingual flyers, RSVP and registration forms, event promotion, sponsor coordination, and community outreach for Lampton Elementary. @lamptonpta: 683 posts, 495 followers, 141,616 views in 90 days.</p>
       <ul>
-        <li>Holiday Treat Stop flyer set, December 2026: English and Spanish letter flyers and Instagram squares, QR-verified to the live RSVP form.</li>
-        <li>Built the bilingual RSVP Google Form (English/Spanish) and the event-proposal form the PTA now reuses.</li>
+        <li>Holiday Treat Stop (Cookies and Cocoa) &mdash; upcoming, Friday, December 11, 2026, 2:30 PM: bilingual letter flyers and Instagram squares, QR-verified to the live RSVP form.</li>
+        <li>Folkl&oacute;rico Showcase &mdash; upcoming, Tuesday, December 15, 2026, 3:30 PM.</li>
+        <li>Built the bilingual RSVP Google Form and the event-proposal form the PTA now reuses.</li>
+        <li>Scope also includes PTA membership campaigns and community sponsorship and business outreach.</li>
         <li>Daily posting cadence across school events, fundraisers, and community notices.</li>
       </ul>
       <div class="imgs">
@@ -120,11 +150,33 @@
     </div>
 
     <div class="project">
+      <h3>Lampton Elementary &mdash; Logo redesign &amp; visual branding</h3>
+      <p class="role">Designer &middot; Logo designed 2025</p>
+      <p>I redesigned the school&rsquo;s logo in 2025 &mdash; a dolphin mascot with the motto &ldquo;Respectful, Responsible, Safe&rdquo; and &ldquo;Lampton Elementary&rdquo; in the school&rsquo;s blue and yellow. The logo is now on the school fence and on PTA merchandise: banners, tablecloth, and shirts. One identity, used consistently across print, fence, and merch.</p>
+      <div class="imgs">
+        <figure>
+          <img src="assets/logo-gate.jpg" alt="Redesigned Lampton Elementary logo on the school gate banner — dolphin, Respectful Responsible Safe, Lampton Elementary">
+          <figcaption>The redesigned logo on the school gate banner</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/logo-tablecloth.jpg" alt="Redesigned Lampton Elementary logo on the PTA event tablecloth">
+          <figcaption>The logo on PTA merchandise &mdash; event tablecloth</figcaption>
+        </figure>
+      </div>
+      <figure class="logo-wide">
+        <img src="assets/logo-fence-wide.jpg" alt="Redesigned Lampton Elementary logo banners along the school fence">
+        <figcaption>Logo banners along the school fence</figcaption>
+      </figure>
+      <p class="note">Designed in 2025. Exact rollout date to confirm &mdash; see &ldquo;To confirm&rdquo; below.</p>
+    </div>
+
+    <div class="project">
       <h3>Scanista &mdash; Founder, AI automation &amp; content systems</h3>
       <p class="role">Founder &middot; 2022&ndash;present</p>
       <p>My own AI automation and QR marketing practice for local businesses. I build the content systems I teach: daily carousels and reels, DM funnels that send the right link to the right person, and a client intake flow that runs without me chasing anyone.</p>
       <ul>
         <li>@iambemc: daily feed and reel cadence, carousels, and short-form teaching videos.</li>
+        <li>Branded QR codes and the AI QR Code Brain generator &mdash; one scan from a flyer or a counter card to the right form or page.</li>
         <li>Client intake system: online form, automated follow-up, and DM funnels for handouts and bookings.</li>
         <li>Local-business outreach across Norwalk &mdash; QR systems, Google Business Profiles, and holiday campaigns for shops.</li>
       </ul>
@@ -160,9 +212,136 @@
     <div class="project">
       <h3>Think in Code &mdash; Founder, Facebook community</h3>
       <p class="role">Founder &middot; 2025&ndash;present</p>
-      <p>A public Facebook group for creators and entrepreneurs learning AI tools and automations &mdash; 90 members and growing. I set the tone, post the teaching content, and keep it a place where people share real work, not hype.</p>
+      <p>A public Facebook group for creators and entrepreneurs learning AI tools and automations &mdash; 90 members. I set the tone, post the teaching content, and keep it a place where people share real work, not hype.</p>
       <p><a href="https://www.facebook.com/groups/1253622166435337/">Think in Code on Facebook</a></p>
     </div>
+  </section>
+
+  <section id="snapshot">
+    <h2>Performance snapshot &mdash; @lamptonpta</h2>
+    <div class="stats">
+      <div class="stat"><b>141,616</b><span>views in 90 days<br>Sep 6 &ndash; Dec 4, 2026</span></div>
+      <div class="stat"><b>683</b><span>posts published</span></div>
+      <div class="stat"><b>495</b><span>followers</span></div>
+      <div class="stat"><b>+36</b><span>net followers<br>in 90 days</span></div>
+    </div>
+    <p>Most-liked post in the Oct 15 &ndash; Dec 5 window: the Oct 30 Trunk or Treat recap carousel, 60 likes. <a href="https://www.instagram.com/p/DfJQCNmG3sl/">View the recap post</a></p>
+    <p class="note">Views are total views over the 90-day window, not unique people. Metrics are for the @lamptonpta account, which I manage.</p>
+  </section>
+
+  <section id="cases">
+    <h2>Case studies</h2>
+
+    <div class="case">
+      <h3>Case study A &mdash; Lampton Digital Communications</h3>
+      <p class="role">Social media, content, visual branding, bilingual communications, digital engagement</p>
+      <dl>
+        <dt>The challenge</dt>
+        <dd>One person running all communications for an elementary school community &mdash; social media, flyers, forms, and announcements &mdash; in English and Spanish, on a daily cadence.</dd>
+        <dt>My role</dt>
+        <dd>PTA VP of Communications (2nd term) and School Site Council (2 terms). I run the PTA&rsquo;s communications as a professional role: content, calendar, design, and digital systems.</dd>
+        <dt>The solution</dt>
+        <dd>A content system, not one-off posts: a posting calendar, reusable bilingual flyer templates, Google Forms for RSVP and event proposals, and QR codes linking flyers straight to the live form.</dd>
+        <dt>Tools</dt>
+        <dd>Canva, Photoshop, Meta Business Suite, Instagram, Google Forms, AI tools (Google, ChatGPT, Grok, Copilot, Muse).</dd>
+        <dt>Measurable outcome</dt>
+        <dd>683 posts published; 141,616 views in 90 days (Sep 6 &ndash; Dec 4, 2026); +36 net followers in the same period. Bilingual flyer set and RSVP form live for the December 11 Holiday Treat Stop.</dd>
+        <dt>Supporting evidence</dt>
+        <dd>Flyer set and metrics above; <a href="https://www.instagram.com/lamptonpta/">@lamptonpta on Instagram</a>.</dd>
+      </dl>
+    </div>
+
+    <div class="case">
+      <h3>Case study B &mdash; Trunk or Treat Community Engagement</h3>
+      <p class="role">Community outreach, business relationships, public-sector coordination, event promotion, stakeholder communications</p>
+      <dl>
+        <dt>The challenge</dt>
+        <dd>A school Halloween event that needed partners, promotion, and a crowd &mdash; planned and promoted on a short timeline, with outreach to businesses, public agencies, and elected representatives.</dd>
+        <dt>My role</dt>
+        <dd>Event coordinator and communications lead.</dd>
+        <dt>The solution</dt>
+        <dd>Identified and contacted community partners; coordinated outreach with elected representatives by email; produced the event promotion; published a recap the day after the event.</dd>
+        <dt>Tools</dt>
+        <dd>Canva, Photoshop, Zoho Mail (email correspondence), Instagram.</dd>
+        <dt>Measurable outcome</dt>
+        <dd>Event held Thursday, October 29, 2026, 3:30&ndash;6:00 PM at Lampton Elementary. The Oct 30 recap carousel is the most-liked @lamptonpta post in the Oct 15 &ndash; Dec 5 window (60 likes).</dd>
+        <dt>Partners and supporters</dt>
+        <dd>Confirmed in the published recap: Alondra Library and Norwalk Public Safety (tagged in the Oct 30 recap post). Named as supporters, with details to confirm: Walmart, Stater Bros., Costco, SEAACA, and a dentist office (name unknown). Norwalk City Council members donated funds and candy, as reported by Brittany. Whether each contribution was funds, goods, or participation is to confirm &mdash; no sponsorship amounts or donated quantities are verified.</dd>
+        <dt>Supporting evidence</dt>
+        <dd><a href="https://www.instagram.com/p/DfJQCNmG3sl/">Oct 30 Trunk or Treat recap post</a> (60 likes).</dd>
+      </dl>
+    </div>
+
+    <div class="case">
+      <h3>Case study C &mdash; School Digital Infrastructure</h3>
+      <p class="role">QR campaigns, registration workflows, reusable templates, Google Forms, AI-assisted communications</p>
+      <dl>
+        <dt>The challenge</dt>
+        <dd>School communications started from scratch for every event &mdash; new flyer, new form, new process, every time.</dd>
+        <dt>My role</dt>
+        <dd>I built the reusable systems: templates, forms, QR access, and consistent branding.</dd>
+        <dt>The solution</dt>
+        <dd>Reusable bilingual flyer templates; Google Forms for RSVP and event proposals; QR codes on flyers linking straight to the live form; one logo and visual identity across all school communications; AI-assisted drafting and production with human review on every piece.</dd>
+        <dt>Tools</dt>
+        <dd>Google Forms, QR codes (Scanista), Canva, Photoshop, AI tools (Google, ChatGPT, Grok, Copilot, Muse), Zoho Mail.</dd>
+        <dt>Measurable outcome</dt>
+        <dd>Two reusable Google Forms in production (bilingual RSVP form; event-proposal form the PTA reuses). Holiday Treat Stop flyers QR-verified to the live RSVP form. One consistent logo across fence, merchandise, and print.</dd>
+        <dt>Supporting evidence</dt>
+        <dd>Flyer set and logo photos above; <a href="https://docs.google.com/forms/d/e/1FAIpQLScLEWYtHDtaVUOzjIP3adqQRlyQcCb35J198Ab_i-IJZNCQbg/viewform">Holiday Treat Stop RSVP form</a>.</dd>
+        <dt>To confirm</dt>
+        <dd>Branded QR code campaign for summer school (project record to confirm); talking avatar details (creation date, link, screenshots to confirm); event registration and attendance figures.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="beyond">
+    <h2>Beyond Social Media: Building Digital Engagement</h2>
+    <p>Social posts are only the front door. My QR marketing work with Scanista is about what happens after someone sees a flyer, a counter card, or a post: how people discover information, access resources, interact with digital content, and engage with an organization. A code on a flyer should take a parent straight to the RSVP form &mdash; not to a homepage they have to search.</p>
+    <p>That is the same thinking a council office needs: a flyer for a community meeting that links to the agenda, a post about a service that links to the form, an event that ends with a follow-up instead of a dead end. The tools are simple &mdash; branded QR codes, a short form, a clear next step. The discipline is making every piece of content lead somewhere useful.</p>
+    <p>What I build with Scanista: branded QR codes and the <a href="https://muse.ai/s/ai-qr-code-brain-xaq6wrr6xcxnxvxi">AI QR Code Brain generator</a>; client intake forms and DM funnels; local-business QR systems across Norwalk.</p>
+  </section>
+
+  <section id="systems">
+    <h2>Communications systems &amp; capabilities</h2>
+
+    <div class="sys">
+      <h3>Reusable systems, not one-off posts</h3>
+      <ul>
+        <li>Reusable bilingual flyer templates</li>
+        <li>Digital RSVP and registration workflows</li>
+        <li>Google Forms for collecting community information</li>
+        <li>QR-code access to school resources</li>
+        <li>Consistent visual branding across school communications</li>
+        <li>Repeatable event-promotion processes</li>
+      </ul>
+      <p>These systems mean an event doesn&rsquo;t start from a blank page &mdash; the template, the form, and the follow-up already exist.</p>
+    </div>
+
+    <div class="sys">
+      <h3>AI-assisted communications</h3>
+      <p>I use AI across content production: drafting and ideation, visual editing, and campaign development &mdash; with human review on every piece. I built the school a talking avatar for AI-assisted video messages (creation date, link, and screenshots to confirm). This is a practical, emerging advantage: faster first drafts and more consistent output &mdash; not an autonomous system running school communications.</p>
+    </div>
+
+    <div class="sys">
+      <h3>Multilingual and accessible communications</h3>
+      <p>English and Spanish promotional materials for Lampton families &mdash; I draft Spanish with AI tools and verify every translation before it goes out. Clear, family-friendly messaging; visual communications for different audiences; accessible digital content. For public information, being understandable in two languages isn&rsquo;t a bonus &mdash; it&rsquo;s the job.</p>
+    </div>
+  </section>
+
+  <section id="readiness">
+    <h2>Municipal communications readiness</h2>
+    <p>School and community communications are not the same as a government public-information office &mdash; but the work transfers directly. The audiences, the deadlines, and the need to be clear in two languages are the same.</p>
+    <ul class="map">
+      <li><strong>Constituent-facing communications</strong> &mdash; daily public posts, announcements, and replies for a school community (@lamptonpta).</li>
+      <li><strong>Social media strategy</strong> &mdash; content calendars, scheduling, and analytics in Meta Business Suite.</li>
+      <li><strong>Community event promotion</strong> &mdash; Trunk or Treat, Holiday Treat Stop, Folkl&oacute;rico Showcase.</li>
+      <li><strong>Public information distribution</strong> &mdash; bilingual flyers, forms, and QR-linked resources.</li>
+      <li><strong>Stakeholder coordination</strong> &mdash; email correspondence with city and community contacts, including Tracy Garcia (City Council), Karen (Chamber of Commerce), Brenda Cabrera Gonzalez (NLMUSD), and Councilmember Ana Valencia; plus local businesses and organizations on school events.</li>
+      <li><strong>Digital content production</strong> &mdash; Canva, Photoshop, short-form video, AI-assisted production.</li>
+      <li><strong>Multilingual outreach</strong> &mdash; English/Spanish materials, verified before publishing.</li>
+      <li><strong>Brand consistency</strong> &mdash; one logo and visual identity across fence, merch, print, and social.</li>
+      <li><strong>Communications performance measurement</strong> &mdash; Instagram metrics tracked and reported (141,616 views in 90 days).</li>
+    </ul>
   </section>
 
   <section id="credentials">
@@ -170,10 +349,30 @@
     <ul class="creds">
       <li><strong>Google AI Essentials</strong><span>Google &middot; Certificate</span></li>
       <li><strong>Google Prompting Essentials</strong><span>Google &middot; Certificate</span></li>
-      <li><strong>Google Digital Marketing &amp; E-commerce</strong><span>Google &middot; Certificate</span></li>
+      <li><strong>Google Digital Marketing &amp; E-commerce</strong><span>Google &middot; Coursework completed; final exam not taken</span></li>
       <li><strong>Google Developer Program</strong><span>Verified profile &middot; Member, GDG Los Angeles</span></li>
       <li><strong>Education</strong><span>No formal degree. Professional certifications above; currently exploring part-time MIS / AI &amp; Data Science programs (CSULB / Cal State Dominguez Hills).</span></li>
     </ul>
+  </section>
+
+  <section id="confirm">
+    <div class="verify">
+      <h2>To confirm</h2>
+      <p style="margin-bottom:12px;">Details I&rsquo;m still verifying. They are listed here, not presented as completed work above.</p>
+      <ol>
+        <li>Talking avatar &mdash; creation date, link, and screenshots.</li>
+        <li>School logo redesign &mdash; exact implementation date (designed in 2025; photos on file).</li>
+        <li>Exact PTA VP appointment date and communications start date.</li>
+        <li>Additional City Council donor names.</li>
+        <li>Dentist office sponsor name.</li>
+        <li>Verified sponsorship amounts and donated quantities.</li>
+        <li>Event attendance and registration figures.</li>
+        <li>Written recognition from school administrators or community partners.</li>
+        <li>Any additional formal Lampton committees or leadership responsibilities.</li>
+        <li>Branded QR code campaign for summer school &mdash; project record to confirm.</li>
+        <li>Instagram Insights screenshot &mdash; not on file yet.</li>
+      </ol>
+    </div>
   </section>
 
   <footer>
