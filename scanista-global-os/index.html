@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scanista Global OS — Your Business. One Cognitive Partner.</title>
+<meta name="description" content="Scanista Global OS is a Cognitive Business Operating System. One Executive Cognitive Partner, LYRA, powered by a Council of Specialized Intelligence.">
+<style>
+:root{
+  --navy:#071633; --midnight:#0a1f4d; --electric:#1e7bff; --sky:#7cc4ff;
+  --cloud:#eaf4ff; --white:#ffffff; --ink:#10224d; --muted:#4a5f8a;
+  --glass:rgba(255,255,255,.72); --line:rgba(30,123,255,.18);
+  --yellow:#FFD60A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#bfe1ff 0%,#eaf4ff 34%,#ffffff 62%,#eef6ff 100%);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(234,244,255,.75);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1160px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;color:var(--navy)}
+.logo .cloudmark{width:38px;height:24px;background:var(--white);border-radius:20px 20px 14px 14px;position:relative;box-shadow:0 4px 14px rgba(30,123,255,.35)}
+.logo .cloudmark::before,.logo .cloudmark::after{content:"";position:absolute;background:var(--white);border-radius:50%}
+.logo .cloudmark::before{width:20px;height:20px;top:-10px;left:4px}
+.logo .cloudmark::after{width:15px;height:15px;top:-7px;right:4px}
+.nav-links{display:flex;gap:26px;font-size:15px;font-weight:600;color:var(--midnight)}
+.nav-links a:hover{color:var(--electric)}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--electric),#0057d9);color:#fff;box-shadow:0 10px 26px rgba(30,123,255,.4)}
+.btn-ghost{background:var(--glass);color:var(--navy);border:1px solid var(--line)}
+@media(max-width:820px){.nav-links{display:none}}
+
+/* hero */
+.hero{position:relative;padding:96px 0 80px;text-align:center}
+.clouds{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cloud{position:absolute;background:rgba(255,255,255,.85);border-radius:999px;filter:blur(2px);animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:55%;height:180%;top:-90%;left:12%}
+.cloud::after{width:38%;height:130%;top:-60%;right:10%}
+@keyframes drift{from{transform:translateX(-12vw)}to{transform:translateX(112vw)}}
+.eyebrow{display:inline-block;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--electric);margin-bottom:24px}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.04;color:var(--navy);letter-spacing:-.02em;font-weight:850}
+h1 .accent{background:linear-gradient(90deg,var(--electric),#00b3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:760px;margin:26px auto 0;font-size:clamp(17px,2.4vw,21px);line-height:1.55;color:var(--muted)}
+.hero-cta{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-note{margin-top:20px;font-size:14px;color:var(--muted)}
+.hero-note strong{color:var(--navy)}
+
+/* sections */
+section{padding:84px 0;position:relative}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--electric);margin-bottom:14px}
+h2{font-size:clamp(30px,4.6vw,46px);color:var(--navy);letter-spacing:-.015em;line-height:1.12;font-weight:820}
+.lead{margin-top:16px;font-size:18px;line-height:1.6;color:var(--muted);max-width:760px}
+.grid{display:grid;gap:20px;margin-top:44px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:920px){.grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid-3,.grid-4,.grid-2{grid-template-columns:1fr}}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:28px;backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(10,31,77,.08)}
+.card h3{font-size:19px;color:var(--navy);margin-bottom:10px}
+.card p{font-size:15.5px;line-height:1.6;color:var(--muted)}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.tag-live{background:#e3f7e8;color:#12703a}
+.tag-building{background:#fff4c2;color:#7a5b00}
+.tag-planned{background:#e6efff;color:#2050a8}
+
+/* LYRA */
+.lyra-band{background:linear-gradient(160deg,var(--navy),var(--midnight) 55%,#0d2f73);color:#fff;border-radius:34px;padding:56px;position:relative;overflow:hidden}
+.lyra-band h2{color:#fff}
+.lyra-band .lead{color:#bcd7ff}
+.lyra-quote{margin-top:34px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:26px 28px;font-size:18px;line-height:1.65}
+.lyra-quote .who{font-weight:800;letter-spacing:.12em;font-size:12.5px;color:var(--sky);text-transform:uppercase;display:block;margin-bottom:10px}
+@media(max-width:640px){.lyra-band{padding:34px 24px}}
+
+/* architecture */
+.arch{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--navy);color:#cfe6ff;border-radius:22px;padding:32px;overflow-x:auto;font-size:13.5px;line-height:1.55;white-space:pre;margin-top:40px}
+
+/* status table */
+.status{margin-top:40px;background:var(--glass);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.status table{width:100%;border-collapse:collapse;font-size:15.5px}
+.status th,.status td{text-align:left;padding:15px 20px;border-bottom:1px solid var(--line)}
+.status th{background:rgba(30,123,255,.08);color:var(--navy)}
+.status tr:last-child td{border-bottom:none}
+
+/* demo */
+.demo{text-align:center;background:linear-gradient(160deg,#dff0ff,#ffffff);border:1px solid var(--line);border-radius:34px;padding:64px 32px}
+.demo p{margin:16px auto 30px;max-width:620px;color:var(--muted);font-size:17px;line-height:1.6}
+
+footer{padding:44px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
+.foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer strong{color:var(--navy)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#top"><span class="cloudmark"></span>SCANISTA&nbsp;GLOBAL&nbsp;OS</a>
+    <div class="nav-links">
+      <a href="#lyra">LYRA</a>
+      <a href="#council">Council</a>
+      <a href="#projects">Projects</a>
+      <a href="#command">Command Center</a>
+      <a href="#security">Security</a>
+      <a href="#status">Status</a>
+    </div>
+    <a class="btn btn-primary" href="#demo">Request a demo</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="clouds" aria-hidden="true">
+    <div class="cloud" style="width:190px;height:44px;top:12%;animation-duration:75s"></div>
+    <div class="cloud" style="width:130px;height:32px;top:30%;animation-duration:55s;animation-delay:-22s"></div>
+    <div class="cloud" style="width:230px;height:52px;top:58%;animation-duration:95s;animation-delay:-48s"></div>
+    <div class="cloud" style="width:110px;height:28px;top:76%;animation-duration:48s;animation-delay:-12s"></div>
+  </div>
+  <div class="wrap">
+    <span class="eyebrow">Scanista — The Cognitive Partner for Business</span>
+    <h1>Your Business.<br><span class="accent">One Cognitive Partner.</span></h1>
+    <p class="sub">Connect your people, AI, and business systems through a shared intelligence that understands your organization, coordinates work, and helps every department make better decisions.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#demo">Request a demo</a>
+      <a class="btn btn-ghost" href="#lyra">Meet LYRA</a>
+    </div>
+    <p class="hero-note">One Executive Cognitive Partner. <strong>Powered by a Council of Specialized Intelligence.</strong></p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">The Cognitive Partner</p>
+    <h2>Don't build another AI that answers questions.<br>Build a company that happens to be made of AI.</h2>
+    <p class="lead">Scanista Global OS is a Cognitive Business Operating System: an intelligent business organization that understands your company, remembers its context, convenes specialized intelligence, and executes approved work through your authorized systems.</p>
+    <div class="grid grid-3">
+      <div class="card"><h3>Understands</h3><p>Organizational context across conversations and projects — people, customers, documents, decisions, and history, held in shared memory with permissions.</p></div>
+      <div class="card"><h3>Coordinates</h3><p>LYRA convenes the right Microbrains for the problem, surfaces disagreements and risks, and returns one executive recommendation.</p></div>
+      <div class="card"><h3>Executes — with authorization</h3><p>Recommendations are not actions. Execution Agents complete approved tasks inside governance, approval workflows, and audit logs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="lyra">
+  <div class="wrap">
+    <div class="lyra-band">
+      <p class="kicker" style="color:var(--sky)">LYRA — Executive Cognitive Partner</p>
+      <h2>You don't manage dozens of AI systems.<br>You talk to LYRA.</h2>
+      <p class="lead">LYRA is the primary interface between your team and Scanista: natural voice conversation, a two-way speaking avatar that listens and responds, executive briefings, document review, and project assignment — one unified executive experience.</p>
+      <div class="lyra-quote">
+        <span class="who">LYRA</span>
+        "Good morning. I've completed your executive briefing. The Marketing Brain has identified two growth opportunities, while Finance has prepared a budget analysis. Would you like the executive summary, or should I convene the Council?"
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="council">
+  <div class="wrap">
+    <p class="kicker">Microbrains Council</p>
+    <h2>Specialized intelligence,<br>convened on demand.</h2>
+    <p class="lead">Each Microbrain has a defined role, knowledge domain, tools, and permissions. LYRA selects the relevant brains, the Council synthesizes, governance checks, and you approve.</p>
+    <div class="grid grid-4">
+      <div class="card"><h3>Strategy</h3><p>Business strategy, long-term planning, development.</p></div>
+      <div class="card"><h3>Marketing</h3><p>Campaigns, branding, social, advertising, audience growth.</p></div>
+      <div class="card"><h3>Revenue</h3><p>Sales strategy, pricing, monetization, opportunities.</p></div>
+      <div class="card"><h3>Finance</h3><p>Budgeting, analysis, forecasting, cost management.</p></div>
+      <div class="card"><h3>Operations</h3><p>Workflows, SOPs, process optimization.</p></div>
+      <div class="card"><h3>Development</h3><p>Architecture, frontend, backend, APIs, testing, deployment.</p></div>
+      <div class="card"><h3>Research</h3><p>Markets, competitors, technology, intelligence gathering.</p></div>
+      <div class="card"><h3>Legal</h3><p>Contract analysis, compliance, legal risk.</p></div>
+      <div class="card"><h3>Security</h3><p>Cybersecurity, access control, monitoring, governance.</p></div>
+      <div class="card"><h3>Analytics</h3><p>Business intelligence, KPIs, performance, reporting.</p></div>
+      <div class="card"><h3>Customer Success</h3><p>Relationships, support, retention, experience.</p></div>
+      <div class="card"><h3>Creative</h3><p>Design, content, video, UX/UI, creative direction.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <p class="kicker">Project Assignment</p>
+    <h2>Projects, not isolated prompts.</h2>
+    <p class="lead">"LYRA, create a new preschool marketing campaign." — "I'll assign Marketing, Research, Creative, and Analytics." Every project gets a War Room: objective, assigned Microbrains, tasks, milestones, deliverables, approvals, and audit history, worked as an ongoing assignment.</p>
+    <div class="grid grid-3">
+      <div class="card"><h3>Assign</h3><p>Define the objective. LYRA interprets it and identifies the relevant Microbrains.</p></div>
+      <div class="card"><h3>Coordinate</h3><p>The Council plans, tasks are created, Execution Agents complete authorized work, Microbrains review deliverables.</p></div>
+      <div class="card"><h3>Deliver</h3><p>LYRA consolidates progress and submits final deliverables for your review and approval.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Platform Architecture</p>
+    <h2>Model-agnostic by design.</h2>
+    <p class="lead">LYRA does not depend on one AI provider. NEXUS, the proposed orchestration engine, routes work across OpenAI, Anthropic Claude, Google Gemini, and future models by task, capability, cost, latency, and privacy.</p>
+    <div class="arch">HUMAN USER
+    |
+AVATAR EXPERIENCE  (Voice / Video)
+    |
+LYRA  — Executive Cognitive Core
+    |
+NEXUS ORCHESTRATION
+    |
+MICROBRAINS COUNCIL
+    |
+EXECUTION AGENTS
+    |
+BUSINESS INTEGRATIONS
+    |
+SHARED MEMORY
+    |
+GOVERNANCE &amp; MONITORING
+    |
+CLOUD INFRASTRUCTURE</div>
+  </div>
+</section>
+
+<section id="command">
+  <div class="wrap">
+    <p class="kicker">Command Center</p>
+    <h2>Executive visibility, not a chatbot.</h2>
+    <p class="lead">The Command Center is the executive home screen: LYRA, business health, executive briefing, Council status, active projects, pending approvals, recommendations, and recent activity — displayed from actual system state, never fabricated statistics.</p>
+    <div class="grid grid-3">
+      <div class="card"><h3>Executive Briefing</h3><p>Campaign progress, milestones, pending approvals, financial observations, operational risks.</p></div>
+      <div class="card"><h3>Council Status</h3><p>Who is available, working, reviewing, building, or investigating — live.</p></div>
+      <div class="card"><h3>Pending Approvals</h3><p>Consequential actions wait for a human. The human remains in control.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap">
+    <p class="kicker">Security &amp; Governance</p>
+    <h2>Trust is the foundation.</h2>
+    <p class="lead">Authentication, role-based access, tenant isolation, capability permissions, human approval workflows, audit logs, and policy enforcement. No Microbrain or Execution Agent bypasses governance.</p>
+    <div class="grid grid-3">
+      <div class="card"><h3>Human in control</h3><p>Every recommendation is explainable. Execution requires appropriate authorization.</p></div>
+      <div class="card"><h3>Memory with permissions</h3><p>Shared organizational memory with retention policies, tenant isolation, and access controls. Memory helps users — it never surprises them.</p></div>
+      <div class="card"><h3>Governed execution</h3><p>Capability gates, approval expiry, and audit trails on every consequential action.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <p class="kicker">Honest Status</p>
+    <h2>What exists today,<br>and what is being built.</h2>
+    <p class="lead">Scanista Global OS is in active development. This page distinguishes implemented functionality from planned features.</p>
+    <div class="status">
+      <table>
+        <tr><th>Component</th><th>Status</th></tr>
+        <tr><td>Governance kernel, agent registry, capability gates, approvals, audit</td><td><span class="tag tag-live">Implemented</span></td></tr>
+        <tr><td>Dispatcher and Microbrain interfaces (foundation)</td><td><span class="tag tag-live">Implemented</span></td></tr>
+        <tr><td>Dashboard frontend (foundation)</td><td><span class="tag tag-live">Implemented</span></td></tr>
+        <tr><td>Website foundation</td><td><span class="tag tag-building">Building now</span></td></tr>
+        <tr><td>LYRA interface and two-way avatar</td><td><span class="tag tag-planned">Planned</span></td></tr>
+        <tr><td>Microbrains Council reasoning and synthesis</td><td><span class="tag tag-planned">Planned</span></td></tr>
+        <tr><td>Project Assignment Engine and War Rooms</td><td><span class="tag tag-planned">Planned</span></td></tr>
+        <tr><td>Shared memory, multi-model NEXUS orchestration</td><td><span class="tag tag-planned">Planned</span></td></tr>
+        <tr><td>Authentication, tenant isolation, production deployment</td><td><span class="tag tag-planned">Planned</span></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="demo">
+      <p class="kicker">Request a Demo</p>
+      <h2>One Executive Cognitive Partner.<br>An Entire Intelligence Ecosystem.</h2>
+      <p>Scanista Global OS is in active development with pilot partnerships ahead. Tell us about your business and what you would assign to the Council first.</p>
+      <a class="btn btn-primary" href="mailto:brittany@scanistaqr.com?subject=Scanista%20Global%20OS%20Demo%20Request">Request a demo</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div><strong>SCANISTA GLOBAL OS™</strong><br>One Executive Cognitive Partner. Powered by a Council of Specialized Intelligence.</div>
+    <div>Active development · Foundation milestone<br>© 2026 Scanista</div>
+  </div>
+</footer>
+
+</body>
+</html>
