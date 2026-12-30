@@ -103,6 +103,42 @@ form.demo-form .wide{grid-column:1/-1}
 .lyra-face b{font-size:18px}.lyra-face p{opacity:.85;font-size:13.5px;margin-top:3px}
 #lyra-state{font-size:11px;font-weight:800;letter-spacing:1.6px;color:var(--yellow)}
 
+
+/* === Part 1/Part 2 infographic design system === */
+body{background:#fff}
+header{border-bottom:3px solid var(--navy)}
+.demo{background:var(--yellow);color:var(--navy)}.demo b{color:var(--navy);text-decoration:underline}
+.hero{padding:34px 10px 4px}
+.hero h1{letter-spacing:-.5px;text-transform:uppercase}
+.card{border:2px solid #b9d2ee;border-radius:20px;box-shadow:none;padding:22px}
+.card h2{text-transform:uppercase;letter-spacing:.3px;font-size:20px}
+.badge{width:32px;height:32px;font-size:16px;background:linear-gradient(180deg,#1b8fe8,#0d5aa8)}
+.sub{font-size:14px}
+.brain,.agent{border-radius:16px;padding:14px 8px}
+.brain:nth-child(6n+1),.agent:nth-child(5n+1){background:#eaf4ff;border-color:#a9cdf2}
+.brain:nth-child(6n+2),.agent:nth-child(5n+2){background:#f3eaff;border-color:#cdb4f2}
+.brain:nth-child(6n+3),.agent:nth-child(5n+3){background:#e9f9ee;border-color:#a5dcb8}
+.brain:nth-child(6n+4),.agent:nth-child(5n+4){background:#fff6da;border-color:#eed98a}
+.brain:nth-child(6n+5),.agent:nth-child(5n+5){background:#ffeef4;border-color:#f2b8cc}
+.brain:nth-child(6n+6){background:#e8fbfa;border-color:#9fdcd6}
+.brain.active,.agent.work{outline:3px solid var(--blue);outline-offset:1px}
+.kpi{background:#fff;border:2px solid #b9d2ee;border-radius:16px}
+.kpi:nth-child(1){background:#e9f9ee}.kpi:nth-child(2){background:#fff6da}
+.kpi:nth-child(3){background:#eaf4ff}.kpi:nth-child(4){background:#ffeef4}
+.lyra-face{background:linear-gradient(120deg,#071a3d,#0d3f7d 60%,#1479d6);border:2px solid var(--navy)}
+#feed{background:#fff}
+.msg.lyra{background:#eaf4ff;border:1.5px solid #b9d2ee}
+.chip{border-width:2px}
+.plan{border-width:2px;border-radius:18px}
+footer .big{text-transform:uppercase}
+.avatar-wrap{flex:none;text-align:center}
+.avatar-ring{width:104px;height:104px;border-radius:50%;padding:4px;background:conic-gradient(var(--yellow),#1479d6,var(--yellow));transition:all .3s}
+.avatar-ring.speaking{box-shadow:0 0 34px rgba(255,214,10,.95);transform:scale(1.05)}
+.avatar-ring.thinking{animation:pulse 1s infinite alternate}
+@keyframes pulse{from{box-shadow:0 0 8px rgba(20,121,214,.5)}to{box-shadow:0 0 30px rgba(20,121,214,.95)}}
+#chart{width:100%;height:150px;margin-top:14px}
+.chart-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mut);font-weight:700;margin-top:6px}
+.chart-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
 </style></head><body>
 <header><div class="nav">
 <div class="logo"><span class="cloud">☁</span> SCANISTA GLOBAL OS<small>COGNITIVE CLOUD</small></div>
@@ -116,7 +152,21 @@ form.demo-form .wide{grid-column:1/-1}
 <div class="grid">
 <section class="card" id="console"><h2><span class="badge">1</span> LYRA Console</h2>
 <p class="sub">One voice. One partner. Every department. Type an assignment or tap one below.</p>
-<div class="lyra-face"><div class="orb" id="orb">☁</div><div>
+<div class="lyra-face"><div class="avatar-wrap"><div class="avatar-ring" id="orb">
+<svg viewBox="0 0 100 100" width="96" height="96" role="img" aria-label="LYRA avatar">
+<circle cx="50" cy="50" r="48" fill="#dff0ff"/>
+<path d="M18 92c4-16 16-24 32-24s28 8 32 24z" fill="#0a1f44"/>
+<path d="M38 74h24l-4 10H42z" fill="#FFD60A"/>
+<ellipse cx="50" cy="44" rx="17" ry="20" fill="#f2c49b"/>
+<path d="M31 46c-2-20 8-30 19-30s21 10 19 30c-1 8-4 14-7 18 2-12 1-22-3-28-6 4-14 4-19-1-4 6-5 17-3 29-3-4-5-10-6-18z" fill="#2b1c12"/>
+<circle cx="43" cy="45" r="2.2" fill="#13233f"/><circle cx="57" cy="45" r="2.2" fill="#13233f"/>
+<path d="M39 39q4-2.5 8 0M53 39q4-2.5 8 0" stroke="#2b1c12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<path id="mouth" d="M44 55q6 4 12 0" stroke="#b3543f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M30 40a20 20 0 0 1 40 0" stroke="#1479d6" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="26" y="38" width="8" height="14" rx="4" fill="#1479d6"/>
+<path d="M30 52q2 10 14 11" stroke="#1479d6" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="46" cy="63" r="3" fill="#FFD60A"/>
+</svg></div></div><div>
 <div id="lyra-state">LYRA · LISTENING</div><b>LYRA — Executive Cognitive Partner</b>
 <p>Voice, avatar, chat, briefings, approvals, memory. One partner in front of the whole Council.</p>
 <div class="row"><button class="yel" id="voice-btn" type="button">🎙 Talk to LYRA</button>
@@ -140,7 +190,8 @@ form.demo-form .wide{grid-column:1/-1}
 <div class="kpi"><b id="k-wait">0</b><span>AWAITING APPROVAL</span></div>
 <div class="kpi"><b id="k-done">0</b><span>COMPLETED</span></div>
 <div class="kpi"><b id="k-block">0</b><span>GOVERNANCE BLOCKS</span></div></div>
-<div id="tasks"><p class="sub" style="margin-top:14px">No assignments yet. Give LYRA one above and it lands here.</p></div></section>
+<canvas id="chart" aria-label="Assignment activity chart"></canvas>
+<div class="chart-legend"><span><i style="background:#1479d6"></i>Assignments</span><span><i style="background:#FFD60A"></i>Awaiting approval</span><span><i style="background:#0e9f6e"></i>Completed</span><span><i style="background:#d64545"></i>Governance blocks</span></div><div id="tasks"><p class="sub" style="margin-top:14px">No assignments yet. Give LYRA one above and it lands here.</p></div></section>
 <section class="card" id="audit-card"><h2><span class="badge">4</span> Governance &amp; Audit</h2>
 <p class="sub">Every action checked, every decision recorded. Destructive actions never auto-execute.</p>
 <div id="audit"></div></section>
@@ -307,4 +358,32 @@ const f=new FormData(e.target);
 const body=encodeURIComponent('Name: '+f.get('name')+'\nBusiness: '+f.get('biz')+'\nInterested in: '+f.get('need')+'\nPhone: '+(f.get('phone')||'')+'\n\n'+(f.get('msg')||''));
 location.href='mailto:brittany@scanistaqr.com?subject='+encodeURIComponent('Scanista demo request — '+f.get('biz'))+'&body='+body;
 audit('demo request composed in visitor email app (not auto-sent)','ok');};
+
+// --- Dashboard chart ---
+function drawChart(){const c=document.getElementById('chart');if(!c)return;
+const dpr=window.devicePixelRatio||1,W=c.clientWidth,H=150;
+c.width=W*dpr;c.height=H*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);
+const data=[nAssign,nWait,nDone,nBlock],cols=['#1479d6','#e6c200','#0e9f6e','#d64545'],
+labels=['Assignments','Awaiting','Completed','Blocks'],max=Math.max(4,...data);
+x.strokeStyle='#d7e5f4';x.lineWidth=1;
+for(let g=0;g<=4;g++){const y=12+(H-44)*g/4;x.beginPath();x.moveTo(34,y);x.lineTo(W-8,y);x.stroke();}
+const bw=Math.min(74,(W-60)/4-26);
+data.forEach((v,i)=>{const bx=48+i*((W-60)/4),bh=(H-44)*v/max,by=H-32-bh;
+x.fillStyle=cols[i];x.beginPath();x.roundRect(bx,by,bw,Math.max(bh,3),7);x.fill();
+x.fillStyle='#0a1f44';x.font='800 17px sans-serif';x.textAlign='center';x.fillText(v,bx+bw/2,by-7);
+x.fillStyle='#5a6b85';x.font='700 11.5px sans-serif';x.fillText(labels[i],bx+bw/2,H-14);});}
+const _kpis=kpis;kpis=function(){_kpis();drawChart();};
+window.addEventListener('resize',drawChart);drawChart();
+// --- Avatar states ---
+const mouth=document.getElementById('mouth');
+function avatarState(s){orb.classList.remove('speaking','thinking');
+if(s==='SPEAKING'){orb.classList.add('speaking');mouth.setAttribute('d','M44 54q6 7 12 0');}
+else if(s==='THINKING'||s==='PROCESSING'){orb.classList.add('thinking');mouth.setAttribute('d','M45 56h10');}
+else mouth.setAttribute('d','M44 55q6 4 12 0');
+lyraState(s);}
+const _say=say;say=function(who,text,cls){_say(who,text,cls);
+if(cls==='lyra'){avatarState('SPEAKING');setTimeout(()=>avatarState('LISTENING'),Math.min(2600,900+text.length*14));}};
+const _assign2=assign;assign=async function(q){avatarState('THINKING');await _assign2(q);avatarState('LISTENING');};
+document.getElementById('send').onclick=()=>assign(inp.value);
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>assign(c.dataset.q));
 </script></body></html>
