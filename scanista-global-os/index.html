@@ -75,11 +75,39 @@ th{color:var(--mut);font-size:11px;letter-spacing:1px}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:26px 16px 40px}
 footer .big{background:var(--yellow);color:var(--navy);font-weight:900;display:inline-block;padding:9px 20px;border-radius:10px;font-size:17px;margin-bottom:12px}
 a{color:var(--blue)}
+.agents{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+@media(max-width:760px){.agents{grid-template-columns:repeat(3,1fr)}}
+.agent{border:1.5px solid var(--line);border-radius:13px;padding:12px 8px;text-align:center;background:#fff;transition:all .3s}
+.agent .ic{font-size:22px}.agent .nm{font-size:12px;font-weight:800;color:var(--navy)}
+.agent .st{font-size:10.5px;color:var(--mut)}
+.agent.work{border-color:var(--warn);background:#fff8ec}.agent.work .st{color:var(--warn);font-weight:800}
+.agent.done{border-color:var(--ok)}.agent.done .st{color:var(--ok);font-weight:800}
+.mem{border:1px solid var(--line);border-radius:11px;padding:10px 13px;margin-top:9px;font-size:13.5px}
+.mem b{color:var(--navy)}.mem span{color:var(--mut);font-size:12px;display:block}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.price{grid-template-columns:1fr}}
+.plan{border:1.5px solid var(--line);border-radius:16px;padding:20px;background:#fff}
+.plan.hot{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,214,10,.35)}
+.plan h3{color:var(--navy)}.plan .amt{font-size:30px;font-weight:900;color:var(--navy);margin:8px 0}
+.plan ul{list-style:none;color:var(--mut);font-size:13.5px;line-height:1.9}
+.plan ul li:before{content:"✓ ";color:var(--ok);font-weight:800}
+.integ{display:flex;flex-wrap:wrap;gap:9px}
+.integ span{border:1.5px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:700;font-size:13.5px;color:var(--navy);background:#fff}
+form.demo-form{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:640px){form.demo-form{grid-template-columns:1fr}}
+form.demo-form input,form.demo-form select,form.demo-form textarea{padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;font-size:14.5px;font-family:inherit;width:100%}
+form.demo-form .wide{grid-column:1/-1}
+.lyra-face{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#0a1f44,#1479d6);border-radius:16px;padding:18px;color:#fff;margin-bottom:16px}
+.orb{width:74px;height:74px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#bfe0fb,#1479d6 55%,#0a1f44);box-shadow:0 0 26px rgba(20,121,214,.75);display:flex;align-items:center;justify-content:center;font-size:32px;transition:all .3s}
+.orb.speaking{box-shadow:0 0 40px rgba(255,214,10,.9);transform:scale(1.06)}
+.lyra-face b{font-size:18px}.lyra-face p{opacity:.85;font-size:13.5px;margin-top:3px}
+#lyra-state{font-size:11px;font-weight:800;letter-spacing:1.6px;color:var(--yellow)}
+
 </style></head><body>
 <header><div class="nav">
 <div class="logo"><span class="cloud">☁</span> SCANISTA GLOBAL OS<small>COGNITIVE CLOUD</small></div>
 <span class="pill">POWERED BY LYRA</span>
-<nav><a href="#console">LYRA Console</a><a href="#council">Council</a><a href="#warroom">War Room</a><a href="#audit-card">Audit</a><a href="#status">Status</a></nav>
+<nav><a href="#console">LYRA Console</a><a href="#council">Council</a><a href="#warroom">War Room</a><a href="#audit-card">Audit</a><a href="#agents">Agents</a><a href="#memory">Memory</a><a href="#pricing">Pricing</a><a href="#status">Status</a></nav>
 </div></header>
 <div class="demo"><b>Interactive demonstration</b> — this page runs the orchestration flow in your browser with sample data. No live customer data, no fabricated metrics presented as real.</div>
 <div class="wrap">
@@ -88,6 +116,11 @@ a{color:var(--blue)}
 <div class="grid">
 <section class="card" id="console"><h2><span class="badge">1</span> LYRA Console</h2>
 <p class="sub">One voice. One partner. Every department. Type an assignment or tap one below.</p>
+<div class="lyra-face"><div class="orb" id="orb">☁</div><div>
+<div id="lyra-state">LYRA · LISTENING</div><b>LYRA — Executive Cognitive Partner</b>
+<p>Voice, avatar, chat, briefings, approvals, memory. One partner in front of the whole Council.</p>
+<div class="row"><button class="yel" id="voice-btn" type="button">🎙 Talk to LYRA</button>
+<button class="ghost" id="speak-btn" type="button">🔊 Hear LYRA</button></div></div></div>
 <div id="feed"></div>
 <div class="row"><input type="text" id="inp" placeholder="Assign LYRA a project… e.g. Plan a review campaign for my shop" aria-label="Assignment for LYRA"><button id="send">Assign</button></div>
 <div class="chips">
@@ -111,7 +144,39 @@ a{color:var(--blue)}
 <section class="card" id="audit-card"><h2><span class="badge">4</span> Governance &amp; Audit</h2>
 <p class="sub">Every action checked, every decision recorded. Destructive actions never auto-execute.</p>
 <div id="audit"></div></section>
-<section class="card full" id="status"><h2><span class="badge">5</span> Honest Build Status</h2>
+
+<section class="card full" id="agents"><h2><span class="badge">5</span> Execution Agents</h2>
+<p class="sub">Doers. Builders. Executors. Agents light up when an approved assignment releases them — never before.</p>
+<div class="agents" id="agents-grid"></div></section>
+
+<section class="card" id="memory"><h2><span class="badge">6</span> Organizational Memory</h2>
+<p class="sub">Persistent. Secure. Intelligent. Assignments you give LYRA are remembered in this browser demo.</p>
+<div id="mem-list"><p class="sub">Nothing stored yet — your assignments will appear here.</p></div>
+<div class="row"><button class="ghost" id="mem-clear" type="button">Clear demo memory</button></div></section>
+
+<section class="card"><h2><span class="badge">7</span> Integrations &amp; Data Sources</h2>
+<p class="sub">Connect everything. Know everything. Read-only first, writes behind approval — Meta Connector design follows the same rule.</p>
+<div class="integ"><span>Google Workspace</span><span>Microsoft 365</span><span>Slack</span><span>Shopify</span><span>Salesforce</span><span>HubSpot</span><span>QuickBooks</span><span>Notion</span><span>Stripe</span><span>Meta / Instagram</span><span>Zapier</span><span>+ More</span></div>
+<p class="sub" style="margin-top:13px">Status today: integration layer specified, Meta Connector design-ready and implementation-blocked pending auth, database, and App Review.</p></section>
+
+<section class="card full" id="pricing"><h2><span class="badge">8</span> Start With One Assignment</h2>
+<p class="sub">Test pricing, founding cohort. One customer, one problem, one paid solution — then expand.</p>
+<div class="price">
+<div class="plan"><h3>QR Starter</h3><div class="amt">$99</div><ul><li>One branded business QR</li><li>One destination, tested file</li><li>Colors + logo, instructions</li><li>Live in days, not months</li></ul></div>
+<div class="plan hot"><h3>AI Working Session</h3><div class="amt">$99</div><ul><li>Hands-on, your device, your work</li><li>Your existing AI agent, set up right</li><li>No passwords ever asked</li><li>Leave with a working system</li></ul></div>
+<div class="plan"><h3>Global OS Pilot</h3><div class="amt">Waitlist</div><ul><li>LYRA + Council for your business</li><li>Project War Rooms + approvals</li><li>Governance and audit built in</li><li>Founding pricing for early pilots</li></ul></div>
+</div></section>
+
+<section class="card full"><h2><span class="badge">9</span> Request a Demo</h2>
+<p class="sub">Tell LYRA's team what your business runs on. This opens your email app addressed to brittany@scanistaqr.com — nothing is sent until you press send.</p>
+<form class="demo-form" id="demo-form">
+<input name="name" placeholder="Your name" required>
+<input name="biz" placeholder="Business name" required>
+<select name="need"><option>QR Starter — $99</option><option>AI Working Session — $99</option><option>Global OS Pilot waitlist</option><option>Something else</option></select>
+<input name="phone" placeholder="Phone (optional)">
+<textarea class="wide" name="msg" rows="3" placeholder="What should LYRA take off your plate first?"></textarea>
+<button class="yel wide" type="submit">Request demo</button></form></section>
+<section class="card full" id="status"><h2><span class="badge">10</span> Honest Build Status</h2>
 <p class="sub">What exists in the private repository today, from the December 29, 2026 repository assessment — 60 backend tests passing. This demo shows the target experience; the table shows the real state.</p>
 <table><tr><th>LAYER</th><th>STATUS</th><th>WHAT IT MEANS</th></tr>
 <tr><td>Dispatcher routing + agent registry</td><td><span class="tag impl">IMPLEMENTED</span></td><td>Deterministic routing to registered agents, tested</td></tr>
@@ -193,4 +258,53 @@ audit('orchestration layer online (demonstration mode)');
 audit('council seated: 12 Microbrains, standby');
 audit('governance kernel armed: destructive actions require human approval','wr');
 kpis();
+
+// --- Execution agents ---
+const AGENTS=[["Email","✉️"],["CRM","👤"],["Social","💬"],["SEO","🎯"],["Ads","📣"],["Content","📄"],["Data","🗄️"],["Support","🎧"],["Workflow","🔀"],["+ More","➕"]];
+const agEl=document.getElementById('agents-grid');
+AGENTS.forEach(([nm,ic],i)=>{const d=document.createElement('div');d.className='agent';d.id='agent-'+i;
+d.innerHTML='<div class="ic">'+ic+'</div><div class="nm">'+nm+' Agent</div><div class="st">standby</div>';agEl.appendChild(d);});
+function agentsWork(){[0,1,5,8].forEach(i=>{const el=document.getElementById('agent-'+i);el.className='agent work';el.querySelector('.st').textContent='executing…';});}
+function agentsDone(){[0,1,5,8].forEach(i=>{const el=document.getElementById('agent-'+i);el.className='agent done';el.querySelector('.st').textContent='✓ reported';});
+setTimeout(()=>AGENTS.forEach((_,i)=>{const el=document.getElementById('agent-'+i);el.className='agent';el.querySelector('.st').textContent='standby';}),4000);}
+// hook into approval flow
+const _origAudit=audit;
+audit=function(msg,cls){_origAudit(msg,cls);
+if(msg.includes('execution released'))agentsWork();
+if(msg.includes('task completed'))agentsDone();};
+// --- Memory (localStorage demo) ---
+const memEl=document.getElementById('mem-list');
+function loadMem(){try{return JSON.parse(localStorage.getItem('sgos-memory')||'[]')}catch(e){return[]}}
+function renderMem(){const m=loadMem();
+memEl.innerHTML=m.length?m.slice(-6).reverse().map(x=>'<div class="mem"><b>'+x.q.replace(/</g,'&lt;')+'</b><span>'+x.when+' · Council: '+x.council+'</span></div>').join(''):'<p class="sub">Nothing stored yet — your assignments will appear here.</p>';}
+function saveMem(q,council){const m=loadMem();m.push({q,when:new Date().toLocaleString(),council});localStorage.setItem('sgos-memory',JSON.stringify(m));renderMem();}
+document.getElementById('mem-clear').onclick=()=>{localStorage.removeItem('sgos-memory');renderMem();audit('demo memory cleared by owner','wr');};
+renderMem();
+// wrap assign to record memory
+const _assign=assign;
+assign=async function(q){const before=nAssign;await _assign(q);
+if(nAssign>before)saveMem(q,route(q).map(p=>p.name).join(', '));};
+document.getElementById('send').onclick=()=>assign(inp.value);
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>assign(c.dataset.q));
+// --- Voice ---
+const orb=document.getElementById('orb'),stateEl=document.getElementById('lyra-state');
+function lyraState(s){stateEl.textContent='LYRA · '+s;}
+document.getElementById('speak-btn').onclick=()=>{
+const u=new SpeechSynthesisUtterance("I am LYRA, your Executive Cognitive Partner. Give me an assignment, and I will route it to the Council, check it against governance, and bring it back for your approval.");
+u.rate=0.98;orb.classList.add('speaking');lyraState('SPEAKING');
+u.onend=()=>{orb.classList.remove('speaking');lyraState('LISTENING');};
+speechSynthesis.cancel();speechSynthesis.speak(u);audit('LYRA voice briefing played (browser TTS demo)');};
+document.getElementById('voice-btn').onclick=()=>{
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){say('LYRA','Voice input is not supported in this browser — type your assignment and I will take it from there.','lyra');return;}
+const r=new SR();r.lang='en-US';lyraState('LISTENING…');orb.classList.add('speaking');
+r.onresult=e=>{const t=e.results[0][0].transcript;orb.classList.remove('speaking');lyraState('PROCESSING');assign(t);};
+r.onerror=()=>{orb.classList.remove('speaking');lyraState('LISTENING');say('LYRA','I did not catch that. Try again, or type it.','lyra');};
+r.start();};
+// --- Demo form ---
+document.getElementById('demo-form').onsubmit=e=>{e.preventDefault();
+const f=new FormData(e.target);
+const body=encodeURIComponent('Name: '+f.get('name')+'\nBusiness: '+f.get('biz')+'\nInterested in: '+f.get('need')+'\nPhone: '+(f.get('phone')||'')+'\n\n'+(f.get('msg')||''));
+location.href='mailto:brittany@scanistaqr.com?subject='+encodeURIComponent('Scanista demo request — '+f.get('biz'))+'&body='+body;
+audit('demo request composed in visitor email app (not auto-sent)','ok');};
 </script></body></html>
